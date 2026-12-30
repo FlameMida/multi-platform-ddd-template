@@ -1,0 +1,20 @@
+# Rust
+/target
+**/*.rs.bk
+
+# JS/TS（pnpm）
+node_modules/
+dist/
+.pnpm-store/
+
+# 构建产物
+*.xcframework/
+*.wasm
+*.wasm.br
+apps/android/**/jniLibs/
+apps/ios/Frameworks/
+
+# 系统 / 编辑器
+.DS_Store
+.idea/
+.vscode/

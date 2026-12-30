@@ -1,0 +1,14 @@
+[package]
+name = "storage-sqlite"
+description = "出站适配器：桌面 / iOS / Android 的 SQLite (WAL) 存储骨架"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+app.workspace = true
+domain.workspace = true
+shared-kernel.workspace = true
+# 接入真实 SQLite 时取消注释：
+# rusqlite = { version = "0.32", features = ["bundled"] }

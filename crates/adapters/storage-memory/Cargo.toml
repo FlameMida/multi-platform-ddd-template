@@ -1,0 +1,12 @@
+[package]
+name = "storage-memory"
+description = "出站适配器：纯内存实现 StoragePort / HttpPort / EventSink / ClockPort，供测试与桌面演示使用"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+app.workspace = true
+domain.workspace = true
+shared-kernel.workspace = true

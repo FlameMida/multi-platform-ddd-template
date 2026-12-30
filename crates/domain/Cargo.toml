@@ -1,0 +1,19 @@
+[package]
+name = "domain"
+description = "DDD 领域层：纯逻辑、零 I/O，按限界上下文划分模块"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+shared-kernel.workspace = true
+
+[features]
+# 默认启用全部限界上下文
+default = ["auth", "sync", "items"]
+auth = []
+sync = []
+items = []
+# 微信小程序精简版：不编译 sync 上下文，压低 .wasm.br 体积
+weapp-lite = ["auth", "items"]

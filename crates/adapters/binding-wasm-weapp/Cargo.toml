@@ -1,0 +1,16 @@
+[package]
+name = "binding-wasm-weapp"
+description = "入站适配器：微信小程序精简版 Wasm（目标 <500KB .wasm.br）"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["lib", "cdylib"]
+
+[dependencies]
+# 只编译 auth + items 上下文，不编译 sync
+app = { path = "../../app", default-features = false, features = ["weapp-lite"] }
+domain = { path = "../../domain", default-features = false, features = ["weapp-lite"] }
+shared-kernel.workspace = true

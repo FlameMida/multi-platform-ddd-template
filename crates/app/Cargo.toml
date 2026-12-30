@@ -1,0 +1,19 @@
+[package]
+name = "app"
+description = "应用层：用例编排 + 六边形端口 + 只读视图模型"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+domain = { path = "../domain", default-features = false }
+shared-kernel.workspace = true
+
+[features]
+default = ["auth", "sync", "items"]
+auth = ["domain/auth"]
+sync = ["domain/sync"]
+items = ["domain/items"]
+# 微信小程序精简版：透传给 domain，不编译 sync
+weapp-lite = ["domain/weapp-lite"]

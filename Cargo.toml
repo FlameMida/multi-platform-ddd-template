@@ -1,0 +1,69 @@
+# 五端六边形 DDD Monorepo —— Rust Workspace 根配置
+#
+# 依赖方向（由 Cargo 在编译期强制）：
+#   apps / adapters  ->  app  ->  domain  ->  shared-kernel
+# 任何反向依赖（例如 domain 引用 sqlite / reqwest）都会直接编译失败。
+[workspace]
+resolver = "2"
+members = [
+    "crates/shared-kernel",
+    "crates/domain",
+    "crates/app",
+    "crates/adapters/storage-memory",
+    "crates/adapters/storage-sqlite",
+    "crates/adapters/binding-uniffi",
+    "crates/adapters/binding-wasm-web",
+    "crates/adapters/binding-wasm-weapp",
+    "apps/desktop",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.85"
+
+# 共享依赖版本：各 crate 用 `xxx.workspace = true` 引用。
+# 当前骨架刻意保持零第三方依赖，保证离线环境也能 `cargo test --workspace`。
+[workspace.dependencies]
+shared-kernel = { path = "crates/shared-kernel" }
+domain = { path = "crates/domain" }
+app = { path = "crates/app" }
+storage-memory = { path = "crates/adapters/storage-memory" }
+storage-sqlite = { path = "crates/adapters/storage-sqlite" }
+
+# ---- 以下为接入真实基础设施时启用的第三方依赖（当前骨架默认不引入）----
+# uniffi = "0.28"
+# wasm-bindgen = "0.2"
+# serde = { version = "1", features = ["derive"] }
+# serde_json = "1"
+# rusqlite = { version = "0.32", features = ["bundled"] }
+# reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
+# gpui = { git = "https://github.com/zed-industries/zed" }
+# gpui-component = "0.1"
+
+# 移动端发布配置（iOS XCFramework / Android .so）：体积优先
+[profile.release-mobile]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+# Wasm 发布配置（PC Web / 微信小程序 .wasm.br）：体积优先
+[profile.release-wasm]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+# 桌面发布配置：性能优先
+[profile.release-desktop]
+inherits = "release"
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"

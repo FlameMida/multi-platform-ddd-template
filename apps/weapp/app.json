@@ -1,0 +1,17 @@
+{
+  "pages": ["pages/index/index"],
+  "subpackages": [
+    {
+      "root": "subpackages/core/",
+      "name": "core",
+      "pages": []
+    }
+  ],
+  "window": {
+    "navigationBarTitleText": "五端六边形 DDD 骨架"
+  },
+  "renderer": "skyline",
+  "componentFramework": "glass-easel",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,10 @@
+[package]
+name = "shared-kernel"
+description = "共享内核：全上下文通用的强类型 ID、时间戳与平台能力开关"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# 零第三方依赖

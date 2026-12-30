@@ -1,0 +1,18 @@
+<!-- 功能显隐只看能力开关 caps.*，不写 platform == 'weapp' 之类的判断 -->
+<view class="page">
+  <view class="toolbar">
+    <text class="title">条目</text>
+    <button wx:if="{{caps.localFileExport}}" size="mini" bindtap="onExportTap">导出</button>
+  </view>
+
+  <view wx:if="{{!caps.offlineFullDb}}" class="hint">
+    小程序仅缓存热数据与离线草稿，完整离线库请使用 App 或桌面端。
+  </view>
+
+  <view wx:for="{{items}}" wx:key="id" class="item">
+    <text>{{item.title}}</text>
+    <text wx:if="{{item.pendingSync}}" class="pending">待同步</text>
+  </view>
+
+  <view wx:if="{{caps.nativePush}}" class="push-setting">推送设置</view>
+</view>

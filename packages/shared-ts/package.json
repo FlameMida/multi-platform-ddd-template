@@ -1,0 +1,9 @@
+{
+  "name": "@app/shared-ts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PC Web 与微信小程序共用的极少量 TS 类型与常量",
+  "main": "src/index.ts",
+  "types": "src/index.ts"
+}

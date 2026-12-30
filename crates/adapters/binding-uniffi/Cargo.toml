@@ -1,0 +1,25 @@
+[package]
+name = "binding-uniffi"
+description = "入站适配器：UniFFI 导出 iOS (XCFramework) + Android (.so + Kotlin)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["lib", "staticlib", "cdylib"]
+# 接入 UniFFI 后，取消下面这行以生成 uniffi-bindgen 可执行文件所需的库类型即可；
+# 生成绑定：cargo run -p binding-uniffi --bin uniffi-bindgen -- generate ...
+
+[dependencies]
+app.workspace = true
+domain.workspace = true
+shared-kernel.workspace = true
+storage-memory.workspace = true
+storage-sqlite.workspace = true
+# 接入 UniFFI 时取消注释：
+# uniffi = { version = "0.28", features = ["cli"] }
+
+# [[bin]]
+# name = "uniffi-bindgen"
+# path = "uniffi-bindgen.rs"

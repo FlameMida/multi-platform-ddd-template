@@ -1,0 +1,5 @@
+# JS/TS 工作区：PC Web、微信小程序与共享 TS 包（统一使用 pnpm，不用 npm / npx）
+packages:
+  - "apps/web"
+  - "apps/weapp"
+  - "packages/*"

@@ -1,0 +1,17 @@
+[package]
+name = "desktop"
+description = "桌面端：Rust + GPUI 外壳，直接依赖 app 与适配器（不走 FFI）"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+app.workspace = true
+domain.workspace = true
+shared-kernel.workspace = true
+storage-memory.workspace = true
+storage-sqlite.workspace = true
+# 接入 GPUI 时取消注释（需要联网拉取依赖）：
+# gpui = { git = "https://github.com/zed-industries/zed" }
+# gpui-component = "0.1"
